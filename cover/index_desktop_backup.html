@@ -1,0 +1,776 @@
+﻿<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Хроники Семиградья</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,700;1,500&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #040406;
+      --crimson: #c41c2c;
+      --crimson-glow: rgba(196, 28, 44, 0.7);
+      --text: #eeeae0;
+      --muted: #9b9488;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+    }
+
+    .progress-bar {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: 3px;
+      height: 0%;
+      background: linear-gradient(to bottom, #6e0f18, var(--crimson));
+      box-shadow: 0 0 10px var(--crimson-glow);
+      z-index: 60;
+      pointer-events: none;
+    }
+
+    .stage-nav {
+      position: fixed;
+      right: 22px;
+      top: 50%;
+      transform: translateY(-50%);
+      z-index: 60;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .stage-dot {
+      position: relative;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      border: 1px solid rgba(238, 234, 224, 0.45);
+      background: rgba(4, 4, 6, 0.6);
+      cursor: pointer;
+      transition: transform 0.25s, background 0.25s, border-color 0.25s, box-shadow 0.25s;
+    }
+
+    .stage-dot.active {
+      background: var(--crimson);
+      border-color: #f5f0e6;
+      transform: scale(1.3);
+      box-shadow: 0 0 12px var(--crimson-glow);
+    }
+
+    .stage-dot span {
+      position: absolute;
+      right: 20px;
+      top: 50%;
+      transform: translateY(-50%);
+      font-size: 0.72rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s, color 0.2s;
+    }
+
+    .stage-dot:hover span,
+    .stage-dot.active span {
+      opacity: 1;
+      color: var(--text);
+    }
+
+    .stage {
+      position: fixed;
+      inset: 0;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: var(--bg);
+      perspective: 1400px;
+    }
+
+    .parallax-world {
+      position: absolute;
+      inset: 0;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .hero-header {
+      position: absolute;
+      top: 2.5vh;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 20;
+      text-align: center;
+      width: 100%;
+      padding: 0 20px;
+      will-change: transform, opacity;
+    }
+
+    .hero-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(2.1rem, 4.6vw, 4.2rem);
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: #f5f0e6;
+      text-shadow:
+        0 6px 28px rgba(0, 0, 0, 0.95),
+        0 0 36px rgba(196, 28, 44, 0.45);
+      line-height: 1.05;
+    }
+
+    .hero-credit {
+      margin-top: 6px;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+    }
+
+    .hero-credit a {
+      color: #dfd0bc;
+      text-decoration: none;
+      border-bottom: 1px solid rgba(196, 28, 44, 0.55);
+      padding-bottom: 2px;
+      transition: color 0.25s, border-color 0.25s, text-shadow 0.25s;
+    }
+
+    .hero-credit a:hover {
+      color: #fff;
+      border-color: var(--crimson);
+      text-shadow: 0 0 14px var(--crimson-glow);
+    }
+
+    .master-layer {
+      position: absolute;
+      top: 11vh;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(98vw, 1680px);
+      height: 86vh;
+      z-index: 2;
+      pointer-events: none;
+      will-change: transform, opacity, filter;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+    }
+
+    .master-layer img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      display: block;
+      -webkit-mask-image:
+        linear-gradient(to bottom, transparent 0%, #000 14%, #000 50%, rgba(0, 0, 0, 0.45) 76%, transparent 98%),
+        linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+      -webkit-mask-composite: source-in;
+      mask-image:
+        linear-gradient(to bottom, transparent 0%, #000 14%, #000 50%, rgba(0, 0, 0, 0.45) 76%, transparent 98%),
+        linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+      mask-composite: intersect;
+    }
+
+    .map-stage-wrap {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      perspective: 1100px;
+      z-index: 5;
+      pointer-events: none;
+    }
+
+    .map-3d-object {
+      position: relative;
+      width: min(1140px, 86vw);
+      max-height: 76vh;
+      aspect-ratio: 16 / 10;
+      transform-style: preserve-3d;
+      will-change: transform, opacity, filter;
+      border-radius: 6px;
+      box-shadow: 0 30px 90px rgba(0, 0, 0, 0.95), 0 0 0 1px rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      opacity: 0;
+    }
+
+    .map-3d-object img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      user-select: none;
+    }
+
+    .map-vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(ellipse 70% 66% at 50% 50%, transparent 35%, rgba(4, 4, 6, 0.88) 100%);
+      pointer-events: none;
+    }
+
+    .map-pins-layer {
+      position: absolute;
+      inset: 0;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .map-pin {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: var(--crimson);
+      border: 2px solid #f5f0e6;
+      box-shadow: 0 0 16px var(--crimson-glow), 0 0 0 5px rgba(196, 28, 44, 0.25);
+      cursor: pointer;
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+
+    .map-pin:hover {
+      transform: translate(-50%, -50%) scale(1.35);
+      box-shadow: 0 0 26px rgba(255, 60, 80, 0.95), 0 0 0 8px rgba(196, 28, 44, 0.35);
+    }
+
+    .map-pin-name {
+      position: absolute;
+      top: -34px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: rgba(6, 6, 9, 0.92);
+      border: 1px solid rgba(196, 28, 44, 0.55);
+      padding: 4px 11px;
+      border-radius: 4px;
+      font-size: 0.8rem;
+      white-space: nowrap;
+      color: var(--text);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s;
+    }
+
+    .map-pin:hover .map-pin-name {
+      opacity: 1;
+    }
+
+    .map-caption {
+      position: absolute;
+      top: 4vh;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 16;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(1.6rem, 3vw, 2.5rem);
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #f2ece2;
+      text-shadow: 0 4px 20px rgba(0, 0, 0, 0.9);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    #fxCanvas {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 6;
+      pointer-events: none;
+      mix-blend-mode: screen;
+    }
+
+    .party-layer {
+      position: absolute;
+      bottom: 8vh;
+      left: 50%;
+      transform: translateX(-50%);
+      width: min(1280px, 95vw);
+      height: min(56vh, 520px);
+      z-index: 10;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      pointer-events: none;
+    }
+
+    .char-card {
+      position: relative;
+      height: 100%;
+      display: flex;
+      align-items: flex-end;
+      margin: 0 -1.6vw;
+      cursor: pointer;
+      opacity: 0;
+      will-change: transform, opacity, filter;
+      pointer-events: none;
+    }
+
+    .party-layer.interactive .char-card {
+      pointer-events: auto;
+    }
+
+    .char-card img {
+      height: 100%;
+      width: auto;
+      max-width: none;
+      object-fit: contain;
+      filter: drop-shadow(0 18px 24px rgba(0, 0, 0, 0.92));
+      user-select: none;
+      pointer-events: none;
+      transition: transform 0.35s ease, filter 0.35s ease;
+    }
+
+    .char-card:hover {
+      z-index: 30 !important;
+    }
+
+    .char-card:hover img {
+      transform: translateY(-14px) scale(1.05);
+      filter: drop-shadow(0 0 22px var(--crimson-glow)) drop-shadow(0 24px 30px rgba(0, 0, 0, 0.95));
+    }
+
+    .char-label {
+      position: absolute;
+      bottom: -24px;
+      left: 50%;
+      transform: translateX(-50%);
+      white-space: nowrap;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.05rem;
+      letter-spacing: 0.08em;
+      color: var(--text);
+      opacity: 0;
+      transition: opacity 0.25s;
+      pointer-events: none;
+      text-shadow: 0 2px 12px #000;
+    }
+
+    .char-card:hover .char-label {
+      opacity: 1;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 22px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 25;
+      font-size: 0.75rem;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: var(--muted);
+      background: none;
+      border: none;
+      cursor: pointer;
+      animation: pulseCue 2.4s ease-in-out infinite;
+    }
+
+    .scroll-cue:hover {
+      color: #fff;
+    }
+
+    @keyframes pulseCue {
+      0%, 100% { transform: translate(-50%, 0); opacity: 0.5; }
+      50% { transform: translate(-50%, 6px); opacity: 1; }
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(2, 2, 4, 0.82);
+      backdrop-filter: blur(6px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 20px;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: linear-gradient(160deg, #131219 0%, #0a0a0e 100%);
+      border: 1px solid rgba(196, 28, 44, 0.5);
+      box-shadow: 0 24px 70px rgba(0, 0, 0, 0.95), 0 0 40px rgba(196, 28, 44, 0.15);
+      max-width: 520px;
+      width: 100%;
+      padding: 30px 32px;
+      border-radius: 8px;
+      position: relative;
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 14px;
+      right: 18px;
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-size: 1.6rem;
+      cursor: pointer;
+    }
+
+    .modal-close:hover {
+      color: #fff;
+    }
+
+    .modal-title {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 2rem;
+      margin-bottom: 10px;
+      color: #f5f0e6;
+    }
+
+    .modal-text {
+      color: #ccc6bc;
+      line-height: 1.65;
+      font-size: 0.95rem;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="progress-bar" id="progressBar"></div>
+
+  <nav class="stage-nav" aria-label="Навигация по сценам">
+    <button class="stage-dot active" data-target="0" title="Мастер"><span>Мастер</span></button>
+    <button class="stage-dot" data-target="0.45" title="Отряд"><span>Отряд</span></button>
+    <button class="stage-dot" data-target="1" title="Карта"><span>Карта</span></button>
+  </nav>
+
+  <div class="stage" id="stage">
+    <div class="parallax-world" id="parallaxWorld">
+
+      <header class="hero-header" id="heroHeader">
+        <h1 class="hero-title">Хроники Семиградья</h1>
+        <p class="hero-credit">
+          by <a href="https://www.instagram.com/dungeonanddragonsdavid?lqvp=ZDJub2M5czJrMGxx" target="_blank" rel="noopener noreferrer">@dungeonanddragonsdavid</a>
+        </p>
+      </header>
+
+      <div class="master-layer" id="masterLayer">
+        <img src="master.png" alt="Мастер-кукловод" />
+      </div>
+
+      <div class="map-stage-wrap" id="mapStageWrap">
+        <div class="map-3d-object" id="map3d">
+          <img src="Main%20map.jpg" alt="Карта Семиградья" />
+          <div class="map-vignette" id="mapVignette"></div>
+          <div class="map-pins-layer" id="mapPinsLayer"></div>
+        </div>
+      </div>
+
+      <h2 class="map-caption" id="mapCaption">Карта Семиградья</h2>
+
+      <canvas id="fxCanvas"></canvas>
+
+      <div class="party-layer" id="partyLayer"></div>
+
+      <button class="scroll-cue" id="scrollCue">Листайте вниз ↓</button>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="modal">
+    <div class="modal-box">
+      <button class="modal-close" id="modalClose">&times;</button>
+      <h3 class="modal-title" id="modalTitle"></h3>
+      <p class="modal-text" id="modalText"></p>
+    </div>
+  </div>
+
+  <script>
+    const characters = [
+      { img: 'final_sprites/char_01.png', name: 'Персонаж 1', desc: 'Описание героя из хроник Семиградья.', z: 4, order: 3 },
+      { img: 'final_sprites/char_02.png', name: 'Персонаж 2', desc: 'Описание героя из хроник Семиградья.', z: 5, order: 2 },
+      { img: 'final_sprites/char_03.png', name: 'Вайлетрин',  desc: 'Жрец. Описание героя из хроник Семиградья.', z: 6, order: 1 },
+      { img: 'final_sprites/char_04.png', name: 'Персонаж 4', desc: 'Описание героя из хроник Семиградья.', z: 7, order: 0 },
+      { img: 'final_sprites/char_05.png', name: 'Персонаж 5', desc: 'Описание героя из хроник Семиградья.', z: 6, order: 1 },
+      { img: 'final_sprites/char_06.png', name: 'Персонаж 6', desc: 'Описание героя из хроник Семиградья.', z: 5, order: 2 },
+      { img: 'final_sprites/char_07.png', name: 'Персонаж 7', desc: 'Описание героя из хроник Семиградья.', z: 4, order: 3 },
+    ];
+
+    const mapPins = [
+      { x: 28, y: 42, title: 'Лес Нарн', desc: 'Древний лес. Здесь позже появится ссылка на заметку из Obsidian.' },
+      { x: 54, y: 36, title: 'Столица Семиградья', desc: 'Центр политических интриг и точка сбора отряда.' },
+      { x: 72, y: 61, title: 'Руины у границы', desc: 'Место последнего столкновения партии.' },
+    ];
+
+    const modal = document.getElementById('modal');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalText = document.getElementById('modalText');
+
+    function openModal(title, text) {
+      modalTitle.textContent = title;
+      modalText.textContent = text;
+      modal.classList.add('open');
+    }
+
+    document.getElementById('modalClose').onclick = () => modal.classList.remove('open');
+    modal.onclick = (e) => { if (e.target === modal) modal.classList.remove('open'); };
+
+    const partyLayer = document.getElementById('partyLayer');
+    const charCards = [];
+    characters.forEach((ch, idx) => {
+      const card = document.createElement('div');
+      card.className = 'char-card';
+      card.style.zIndex = ch.z;
+      card.dataset.order = ch.order;
+      card.dataset.idx = idx;
+      card.innerHTML = `<img src="${ch.img}" alt="${ch.name}" /><span class="char-label">${ch.name}</span>`;
+      card.onclick = () => openModal(ch.name, ch.desc);
+      partyLayer.appendChild(card);
+      charCards.push(card);
+    });
+
+    const mapPinsLayer = document.getElementById('mapPinsLayer');
+    mapPins.forEach((pin) => {
+      const el = document.createElement('div');
+      el.className = 'map-pin';
+      el.style.left = pin.x + '%';
+      el.style.top = pin.y + '%';
+      el.innerHTML = `<span class="map-pin-name">${pin.title}</span>`;
+      el.onclick = () => openModal(pin.title, pin.desc);
+      mapPinsLayer.appendChild(el);
+    });
+
+    const clamp = (v, min = 0, max = 1) => Math.max(min, Math.min(max, v));
+    const range = (p, start, end) => clamp((p - start) / (end - start));
+    const smootherstep = (t) => t * t * t * (t * (t * 6 - 15) + 10);
+
+    const progressBar = document.getElementById('progressBar');
+    const heroHeader = document.getElementById('heroHeader');
+    const scrollCue = document.getElementById('scrollCue');
+    const masterLayer = document.getElementById('masterLayer');
+    const mapStageWrap = document.getElementById('mapStageWrap');
+    const map3d = document.getElementById('map3d');
+    const mapVignette = document.getElementById('mapVignette');
+    const mapCaption = document.getElementById('mapCaption');
+    const world = document.getElementById('parallaxWorld');
+    const stageDots = Array.from(document.querySelectorAll('.stage-dot'));
+
+    let targetProgress = 0;
+    let curProgress = 0;
+    let targetRX = 0, targetRY = 0, curRX = 0, curRY = 0;
+
+    window.addEventListener('wheel', (e) => {
+      if (modal.classList.contains('open')) return;
+      e.preventDefault();
+      const delta = clamp(e.deltaY, -120, 120);
+      targetProgress = clamp(targetProgress + delta * 0.00028);
+    }, { passive: false });
+
+    window.addEventListener('keydown', (e) => {
+      if (modal.classList.contains('open')) {
+        if (e.key === 'Escape') modal.classList.remove('open');
+        return;
+      }
+      if (e.key === 'ArrowDown' || e.key === 'PageDown' || e.key === ' ') {
+        e.preventDefault();
+        targetProgress = clamp(targetProgress + 0.08);
+      } else if (e.key === 'ArrowUp' || e.key === 'PageUp') {
+        e.preventDefault();
+        targetProgress = clamp(targetProgress - 0.08);
+      }
+    });
+
+    let touchStartY = 0;
+    window.addEventListener('touchstart', (e) => {
+      touchStartY = e.touches[0].clientY;
+    }, { passive: true });
+
+    window.addEventListener('touchmove', (e) => {
+      if (modal.classList.contains('open')) return;
+      const dy = touchStartY - e.touches[0].clientY;
+      touchStartY = e.touches[0].clientY;
+      targetProgress = clamp(targetProgress + dy * 0.0009);
+    }, { passive: true });
+
+    stageDots.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        targetProgress = Number(dot.dataset.target);
+      });
+    });
+
+    scrollCue.addEventListener('click', () => {
+      targetProgress = 0.45;
+    });
+
+    window.addEventListener('mousemove', (e) => {
+      const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+      const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+      targetRY = nx * 2.0;
+      targetRX = -ny * 1.4;
+    });
+
+    function renderScene(time) {
+      curProgress += (targetProgress - curProgress) * 0.048;
+      curRX += (targetRX - curRX) * 0.05;
+      curRY += (targetRY - curRY) * 0.05;
+
+      const p = curProgress;
+      progressBar.style.height = (p * 100) + '%';
+      world.style.transform = `rotateX(${curRX}deg) rotateY(${curRY}deg)`;
+
+      stageDots[0].classList.toggle('active', p < 0.24);
+      stageDots[1].classList.toggle('active', p >= 0.24 && p < 0.72);
+      stageDots[2].classList.toggle('active', p >= 0.72);
+
+      const headerFade = smootherstep(range(p, 0.02, 0.22));
+      heroHeader.style.opacity = 1 - headerFade;
+      heroHeader.style.transform = `translate(-50%, ${-headerFade * 55}px)`;
+      heroHeader.style.pointerEvents = headerFade > 0.6 ? 'none' : 'auto';
+      scrollCue.style.opacity = Math.max(0, 1 - smootherstep(range(p, 0.0, 0.12)));
+      scrollCue.style.pointerEvents = p > 0.10 ? 'none' : 'auto';
+
+      const masterZoom = smootherstep(range(p, 0.0, 0.44));
+      const masterOut = smootherstep(range(p, 0.52, 0.86));
+      const masterY = -masterZoom * 4 - masterOut * 20;
+      const masterScale = 1 + masterZoom * 0.05 - masterOut * 0.04;
+      masterLayer.style.opacity = 1 - masterOut;
+      masterLayer.style.transform = `translate(-50%, ${masterY}vh) scale(${masterScale})`;
+      masterLayer.style.filter = masterOut > 0.01 ? `blur(${masterOut * 9}px)` : 'none';
+
+      charCards.forEach((card) => {
+        const order = Number(card.dataset.order);
+        const idx = Number(card.dataset.idx);
+
+        const inStart = 0.05 + order * 0.035;
+        const inEnd = inStart + 0.30;
+        const charIn = smootherstep(range(p, inStart, inEnd));
+
+        const outStart = 0.50 + (3 - order) * 0.025;
+        const outEnd = outStart + 0.28;
+        const charOut = smootherstep(range(p, outStart, outEnd));
+
+        const opacity = Math.pow(charIn, 1.35) * (1 - charOut);
+        const floatY = Math.sin(time * 0.0014 + idx * 1.15) * 4 * charIn * (1 - charOut);
+        const y = (1 - charIn) * 65 - charOut * 95 + floatY;
+        const scale = 0.94 + charIn * 0.06 - charOut * 0.06;
+        const blur = (1 - charIn) * 6 + charOut * 7;
+
+        card.style.opacity = opacity;
+        card.style.transform = `translateY(${y}px) scale(${scale})`;
+        card.style.filter = blur > 0.1 ? `blur(${blur}px)` : 'none';
+      });
+      partyLayer.classList.toggle('interactive', p > 0.22 && p < 0.62);
+
+      const mapIn = smootherstep(range(p, 0.20, 0.54));
+      const mapUnroll = smootherstep(range(p, 0.54, 0.96));
+
+      const mapRotX = 72 - mapUnroll * 72;
+      const mapY = 28 - mapUnroll * 25;
+      const mapScale = 0.88 + mapUnroll * 0.12;
+      const mapOpacity = Math.pow(mapIn, 1.4) * (0.65 + mapUnroll * 0.35);
+      const mapBright = 0.45 + mapUnroll * 0.55;
+
+      map3d.style.opacity = mapOpacity;
+      map3d.style.transform = `translateY(${mapY}vh) rotateX(${mapRotX}deg) scale(${mapScale})`;
+      map3d.style.filter = `brightness(${mapBright}) contrast(1.06)`;
+      mapVignette.style.opacity = 1 - mapUnroll * 0.78;
+
+      const pinsIn = smootherstep(range(p, 0.84, 0.98));
+      mapCaption.style.opacity = pinsIn;
+      mapPinsLayer.style.opacity = pinsIn;
+
+      const mapInteractive = p > 0.84;
+      mapStageWrap.style.pointerEvents = mapInteractive ? 'auto' : 'none';
+      mapPinsLayer.style.pointerEvents = mapInteractive ? 'auto' : 'none';
+
+      requestAnimationFrame(renderScene);
+    }
+    requestAnimationFrame(renderScene);
+
+    const canvas = document.getElementById('fxCanvas');
+    const ctx = canvas.getContext('2d');
+    let W, H;
+
+    function resize() {
+      W = canvas.width = window.innerWidth;
+      H = canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resize);
+    resize();
+
+    const smokePuffs = Array.from({ length: 34 }, () => ({
+      x: Math.random() * W,
+      y: H * (0.35 + Math.random() * 0.75),
+      r: 160 + Math.random() * 260,
+      vx: (Math.random() - 0.5) * 0.4,
+      vy: -0.18 - Math.random() * 0.35,
+      alpha: 0.05 + Math.random() * 0.08
+    }));
+
+    const embers = Array.from({ length: 42 }, () => ({
+      x: Math.random() * W,
+      y: Math.random() * H,
+      r: 0.9 + Math.random() * 2.1,
+      vx: (Math.random() - 0.5) * 0.45,
+      vy: -0.45 - Math.random() * 0.95,
+      alpha: 0.25 + Math.random() * 0.7
+    }));
+
+    function drawFX() {
+      ctx.clearRect(0, 0, W, H);
+      const smokeDim = 1 - smootherstep(range(curProgress, 0.65, 0.94)) * 0.75;
+
+      for (const s of smokePuffs) {
+        s.x += s.vx;
+        s.y += s.vy;
+        if (s.y + s.r < H * 0.1) {
+          s.y = H + s.r * 0.5;
+          s.x = Math.random() * W;
+        }
+        if (s.x < -s.r) s.x = W + s.r;
+        if (s.x > W + s.r) s.x = -s.r;
+
+        const a = s.alpha * smokeDim;
+        const grad = ctx.createRadialGradient(s.x, s.y, 0, s.x, s.y, s.r);
+        grad.addColorStop(0, `rgba(120, 102, 130, ${a})`);
+        grad.addColorStop(0.5, `rgba(55, 45, 65, ${a * 0.5})`);
+        grad.addColorStop(1, 'rgba(0, 0, 0, 0)');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      for (const e of embers) {
+        e.x += e.vx + Math.sin(e.y * 0.015) * 0.28;
+        e.y += e.vy;
+        if (e.y < -10) {
+          e.y = H + 10;
+          e.x = Math.random() * W;
+        }
+        ctx.fillStyle = `rgba(225, 45, 58, ${e.alpha * (0.4 + 0.6 * smokeDim)})`;
+        ctx.beginPath();
+        ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
+        ctx.fill();
+      }
+
+      requestAnimationFrame(drawFX);
+    }
+    drawFX();
+  </script>
+</body>
+</html>

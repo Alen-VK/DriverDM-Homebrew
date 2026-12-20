@@ -1,0 +1,638 @@
+﻿:root,
+:root[saved-theme="dark"],
+:root[saved-theme="light"] {
+  --light: #181311 !important;
+  --lightgray: #261d1a !important;
+  --gray: #9b9086 !important;
+  --darkgray: #e6dfd5 !important;
+  --dark: #f5efe6 !important;
+  --secondary: #ff6347 !important;
+  --tertiary: #e6b85c !important;
+  --highlight: rgba(196, 28, 44, 0.18) !important;
+  --textHighlight: rgba(230, 184, 92, 0.30) !important;
+}
+
+html,
+body,
+.page,
+#quartz-body {
+  background-color: #181311 !important;
+  color: #eeeae0 !important;
+  font-family: "Inter", sans-serif !important;
+}
+
+.sidebar,
+.left.sidebar,
+.right.sidebar {
+  background-color: #120e0d !important;
+  color: #e6dfd5 !important;
+}
+
+h1,
+h2,
+h3,
+h4,
+.page-title,
+.article-title {
+  font-family: "Cormorant Garamond", serif !important;
+  color: #f5efe6 !important;
+}
+
+a,
+.internal-link,
+.explorer-content a,
+.backlinks a,
+.toc a {
+  color: #ff6347 !important;
+}
+
+a:hover,
+.internal-link:hover,
+.explorer-content a:hover,
+.backlinks a:hover {
+  color: #ff7f66 !important;
+}
+
+.explorer .explorer-content ul li > a.active,
+.explorer .folder-outer ul li > a[data-active="true"],
+[class*="green"],
+[class*="emerald"],
+[class*="forest"],
+[class*="sage"] {
+  background-color: rgba(196, 28, 44, 0.24) !important;
+  border-color: rgba(196, 28, 44, 0.65) !important;
+  color: #fff2f3 !important;
+}
+
+.graph > .graph-outer,
+.callout,
+.search > .search-button,
+input.search-bar {
+  border-color: rgba(196, 28, 44, 0.42) !important;
+  background-color: #120e0d !important;
+}
+
+* {
+
+}
+
+hr,
+.spacer,
+[class*="divider"] {
+  border-color: rgba(196, 28, 44, 0.45) !important;
+  background-color: rgba(196, 28, 44, 0.35) !important;
+}
+
+.toc-content svg,
+.toc-content [class*="icon"],
+[class*="callout"] svg,
+[data-callout] svg {
+  fill: #c41c2c !important;
+  color: #c41c2c !important;
+}
+
+.toc-content li::before,
+.toc-content a::before {
+  display: none !important;
+  content: none !important;
+}
+
+@layer obsidian {
+  .nav-file-title.is-active,
+  .tree-item-self.is-active,
+  a.nav-file-title[data-active="true"],
+  .explorer .explorer-content ul li > a.active {
+    background-color: rgba(196, 28, 44, 0.28) !important;
+    color: #fff2f3 !important;
+  }
+
+  .nav-file-title:hover,
+  .tree-item-self:hover,
+  .explorer .explorer-content ul li > a:hover {
+    background-color: rgba(196, 28, 44, 0.18) !important;
+    color: #fff2f3 !important;
+  }
+
+  .explorer .tree-item-inner::before {
+    content: none !important;
+    display: none !important;
+  }
+
+  .explorer .nav-file-title::before,
+  .explorer a.nav-file-title::before {
+    content: "" !important;
+    display: inline-block !important;
+    width: 8px !important;
+    height: 8px !important;
+    margin-right: 8px !important;
+    border-radius: 50% !important;
+    background-color: #c41c2c !important;
+    flex-shrink: 0 !important;
+  }
+
+  article hr::before,
+  article hr::after,
+  hr::before,
+  hr::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  .markdown-rendered h1,
+  .markdown-rendered h2,
+  .markdown-rendered h3,
+  article h1,
+  article h2,
+  article h3 {
+    border-bottom: none !important;
+    box-shadow: none !important;
+  }
+
+  article h1::before,
+  article h1::after,
+  article h2::before,
+  article h2::after,
+  article h3::before,
+  article h3::after,
+  article h4::before,
+  article h4::after,
+  .markdown-rendered h1::before,
+  .markdown-rendered h1::after,
+  .markdown-rendered h2::before,
+  .markdown-rendered h2::after,
+  .markdown-rendered h3::before,
+  .markdown-rendered h3::after,
+  .markdown-rendered h4::before,
+  .markdown-rendered h4::after {
+    content: none !important;
+    display: none !important;
+    background: none !important;
+    height: 0 !important;
+  }
+
+  .sidebar,
+  .left.sidebar,
+  .right.sidebar {
+    background-image:
+      linear-gradient(rgba(18, 14, 13, 0.88), rgba(18, 14, 13, 0.92)),
+      url("/static/twine.jpg") !important;
+    background-repeat: repeat !important;
+    background-size: 240px 240px !important;
+  }
+}
+
+html,
+body,
+.sidebar,
+.left.sidebar,
+.right.sidebar,
+.explorer-content {
+
+}
+
+*::-webkit-scrollbar,
+.sidebar::-webkit-scrollbar,
+.explorer-content::-webkit-scrollbar {
+  width: 8px !important;
+  height: 8px !important;
+  background: #120e0d !important;
+}
+
+*::-webkit-scrollbar-track,
+.sidebar::-webkit-scrollbar-track,
+.explorer-content::-webkit-scrollbar-track {
+  background: #120e0d !important;
+}
+
+*::-webkit-scrollbar-thumb,
+.sidebar::-webkit-scrollbar-thumb,
+.explorer-content::-webkit-scrollbar-thumb {
+  background: #7a1822 !important;
+  border-radius: 4px !important;
+  border: 2px solid #120e0d !important;
+}
+
+*::-webkit-scrollbar-thumb:hover,
+.sidebar::-webkit-scrollbar-thumb:hover,
+.explorer-content::-webkit-scrollbar-thumb:hover {
+  background: #99222e !important;
+}
+
+/* explorer-explorer-lines-v1 */
+@layer obsidian {
+  .explorer .explorer-content ul li > a,
+  .explorer .nav-file-title,
+  .explorer a.nav-file-title {
+    font-size: 1.04rem !important;
+    text-decoration: underline !important;
+    text-decoration-color: rgba(255, 99, 71, 0.35) !important;
+    text-underline-offset: 3px !important;
+  }
+
+  .explorer .explorer-content ul li > a:hover,
+  .explorer .nav-file-title:hover {
+    text-decoration-color: rgba(255, 99, 71, 0.85) !important;
+  }
+}
+
+/* dark-popover-fix */
+.popover > .popover-inner {
+  background-color: #120e0d !important;
+  color: #e6dfd5 !important;
+  border: 1px solid rgba(196, 28, 44, 0.45) !important;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.65) !important;
+}
+
+@layer obsidian {
+  .popover,
+  .popover > .popover-inner {
+    background-color: #120e0d !important;
+    color: #e6dfd5 !important;
+    border-color: rgba(196, 28, 44, 0.45) !important;
+  }
+
+  .popover > .popover-inner h1,
+  .popover > .popover-inner h2,
+  .popover > .popover-inner h3 {
+    color: #f5efe6 !important;
+  }
+}
+
+/* dark-sides-and-quotes-fix */
+html,
+body,
+#quartz-root,
+#quartz-body,
+.page {
+  background-color: #181311 !important;
+}
+
+@layer obsidian {
+  html,
+  body,
+  #quartz-root,
+  #quartz-body,
+  .page {
+    background-color: #181311 !important;
+  }
+
+  blockquote,
+  .callout,
+  .callout-content,
+  pre,
+  code {
+    background-color: #120e0d !important;
+    color: #e6dfd5 !important;
+    border-color: rgba(196, 28, 44, 0.45) !important;
+  }
+
+  blockquote {
+    border-left: 3px solid #c41c2c !important;
+  }
+
+  .popover,
+  .popover > .popover-inner {
+    background-color: #120e0d !important;
+    color: #e6dfd5 !important;
+    border: 1px solid rgba(196, 28, 44, 0.45) !important;
+  }
+}
+
+/* dark-outer-margins-fix */
+:root,
+:root[saved-theme="dark"],
+:root[saved-theme="light"],
+html,
+body,
+body > div,
+#quartz-root,
+#quartz-body,
+.page,
+.page > div,
+.center,
+main {
+background: #181311 !important;
+background-color: #181311 !important;
+}
+
+/* dark-graph-bg-fix */
+.graph,
+.graph > .graph-outer,
+.graph > .global-graph-outer,
+.graph > .global-graph-outer > .global-graph-container,
+.graph canvas,
+#global-graph-container,
+.global-graph-container {
+  background-color: #120e0d !important;
+  background: #120e0d !important;
+}
+
+/* graph-labels-contrast-fix */
+:root,
+:root[saved-theme="dark"],
+:root[saved-theme="light"] {
+  --dark: #f7f2ea;
+  --darkgray: #e6dfd5;
+  --gray: #b5aba0;
+}
+
+.graph > .graph-outer,
+.graph > .global-graph-outer > .global-graph-container {
+  filter: contrast(1.15) brightness(1.08);
+}
+
+/* center-map-banner-above-breadcrumbs */
+.center-header > .breadcrumb,
+.article-header > .breadcrumb,
+main .page-header, .center > .page-header {
+  position: relative;
+}
+
+.page-header::before {
+  content: "Открыть карту";
+  display: flex;
+  align-items: flex-end;
+  justify-content: flex-start;
+  width: 100%;
+  height: 150px;
+  margin-bottom: 0.75rem;
+  padding: 0.65rem 0.9rem;
+  border-radius: 8px;
+  border: 1px solid rgba(196, 28, 44, 0.35);
+  background:
+    linear-gradient(180deg, rgba(18, 14, 13, 0.12) 0%, rgba(18, 14, 13, 0.78) 100%),
+    url("/static/map%20banner.png") center / cover no-repeat;
+  color: #f2ece2;
+  font-size: 0.9rem;
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition: border-color 0.2s ease, transform 0.2s ease;
+}
+
+.page-header:hover::before {
+  border-color: #ff6347;
+}
+
+
+/* graph-colors-burgundy-tomato */
+.graph-view.color-fill {
+  color: #ff6347 !important;
+  opacity: 1 !important;
+}
+
+.graph-view.color-fill-focused {
+  color: #ff3b1f !important;
+  opacity: 1 !important;
+}
+
+.graph-view.color-fill-tag {
+  color: #e6b85c !important;
+  opacity: 1 !important;
+}
+
+.graph-view.color-line {
+  color: #7a1822 !important;
+  opacity: 0.7 !important;
+}
+
+.graph-view.color-line-highlight {
+  color: #ff6347 !important;
+  opacity: 1 !important;
+}
+
+.graph-view.color-text {
+  color: #f5efe6 !important;
+  opacity: 1 !important;
+}
+
+/* graph-blue-violet-and-bg */
+:root,
+:root[saved-theme="dark"],
+:root[saved-theme="light"] {
+  --tertiary: #b388ff !important;
+}
+
+.graph canvas {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.graph > .graph-outer,
+.graph > .global-graph-outer > .global-graph-container,
+#global-graph-container,
+.global-graph-container {
+  background-color: #0b0e14 !important;
+  background-image:
+    linear-gradient(rgba(11, 14, 20, 0.65), rgba(11, 14, 20, 0.75)),
+    url("/static/graph-bg.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+.graph-view.color-fill {
+  color: #5ec2f2 !important;
+  opacity: 1 !important;
+}
+
+.graph-view.color-fill-focused {
+  color: #d8b4fe !important;
+  opacity: 1 !important;
+}
+
+.graph-view.color-line {
+  color: #7dd3fc !important;
+  opacity: 0.35 !important;
+}
+
+.graph-view.color-line-highlight {
+  color: #bae6fd !important;
+  opacity: 0.95 !important;
+}
+
+.graph-view.color-text {
+  color: #f5efe6 !important;
+  opacity: 1 !important;
+}
+
+/* graph-blue-violet-and-bg */
+:root,
+:root[saved-theme="dark"],
+:root[saved-theme="light"] {
+  --tertiary: #b388ff !important;
+}
+
+.graph canvas {
+  background: transparent !important;
+  background-color: transparent !important;
+}
+
+.graph > .graph-outer,
+.graph > .global-graph-outer > .global-graph-container,
+#global-graph-container,
+.global-graph-container {
+  background-color: #0b0e14 !important;
+  background-image:
+    linear-gradient(rgba(11, 14, 20, 0.65), rgba(11, 14, 20, 0.75)),
+    url("/static/graph-bg.jpg") !important;
+  background-size: cover !important;
+  background-position: center !important;
+  background-repeat: no-repeat !important;
+}
+
+.graph-view.color-fill {
+  color: #5ec2f2 !important;
+  opacity: 1 !important;
+}
+
+.graph-view.color-fill-focused {
+  color: #d8b4fe !important;
+  opacity: 1 !important;
+}
+
+.graph-view.color-line {
+  color: #7dd3fc !important;
+  opacity: 0.35 !important;
+}
+
+.graph-view.color-line-highlight {
+  color: #bae6fd !important;
+  opacity: 0.95 !important;
+}
+
+.graph-view.color-text {
+  color: #f5efe6 !important;
+  opacity: 1 !important;
+}
+
+/* graph-nodes-muted-translucent */
+:root,
+:root[saved-theme="dark"],
+:root[saved-theme="light"] {
+  --tertiary: #9482b8 !important;
+}
+
+.graph-view.color-fill {
+  color: #7aa6c2 !important;
+  opacity: 0.45 !important;
+}
+
+.graph-view.color-fill-focused {
+  color: #dbeafe !important;
+  opacity: 0.85 !important;
+}
+
+/* graph-nodes-deep-purple */
+:root,
+:root[saved-theme="dark"],
+:root[saved-theme="light"] {
+  --tertiary: #6b217a !important;
+}
+
+/* runic-diamond-scrollbar */
+html,
+body,
+.sidebar,
+.left.sidebar,
+.right.sidebar,
+.explorer-content {
+  scrollbar-width: auto !important;
+  scrollbar-color: auto !important;
+}
+
+*::-webkit-scrollbar,
+.sidebar::-webkit-scrollbar,
+.explorer-content::-webkit-scrollbar {
+  width: 8px !important;
+  height: 8px !important;
+  background: transparent !important;
+}
+
+*::-webkit-scrollbar-track,
+.sidebar::-webkit-scrollbar-track,
+.explorer-content::-webkit-scrollbar-track {
+  background: transparent !important;
+}
+
+*::-webkit-scrollbar-thumb,
+.sidebar::-webkit-scrollbar-thumb,
+.explorer-content::-webkit-scrollbar-thumb {
+  background-color: rgba(18, 14, 13, 0.45) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='14' viewBox='0 0 8 14'%3E%3Cpath d='M4 1 L7 7 L4 13 L1 7 Z' fill='none' stroke='%23c41c2c' stroke-width='1.1'/%3E%3Ccircle cx='4' cy='7' r='1.1' fill='%23e6b85c'/%3E%3C/svg%3E") !important;
+  background-repeat: repeat-y !important;
+  background-position: center !important;
+  border: none !important;
+  border-radius: 4px !important;
+}
+
+*::-webkit-scrollbar-thumb:hover,
+.sidebar::-webkit-scrollbar-thumb:hover,
+.explorer-content::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(196, 28, 44, 0.18) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='14' viewBox='0 0 8 14'%3E%3Cpath d='M4 1 L7 7 L4 13 L1 7 Z' fill='none' stroke='%23ff6347' stroke-width='1.2'/%3E%3Ccircle cx='4' cy='7' r='1.3' fill='%23f5efe6'/%3E%3C/svg%3E") !important;
+}
+
+/* custom-footer-signature */
+footer > p {
+  font-size: 0 !important;
+  line-height: 0 !important;
+  margin: 0 !important;
+}
+
+footer > p::before {
+  content: "Создано Gemini Neon под чутким руководством @AlenVK";
+  display: block;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 0.98rem;
+  line-height: 1.4;
+  letter-spacing: 0.04em;
+  color: #b5aba0;
+  padding-top: 0.6rem;
+  border-top: 1px solid rgba(196, 28, 44, 0.28);
+}
+
+/* runic-diamond-scrollbar-large */
+*::-webkit-scrollbar,
+.sidebar::-webkit-scrollbar,
+.explorer-content::-webkit-scrollbar {
+  width: 12px !important;
+  height: 12px !important;
+  background: transparent !important;
+}
+
+*::-webkit-scrollbar-thumb,
+.sidebar::-webkit-scrollbar-thumb,
+.explorer-content::-webkit-scrollbar-thumb {
+  background-color: rgba(18, 14, 13, 0.5) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='22' viewBox='0 0 12 22'%3E%3Cpath d='M6 1.5 L10.5 11 L6 20.5 L1.5 11 Z' fill='none' stroke='%23c41c2c' stroke-width='1.4'/%3E%3Ccircle cx='6' cy='11' r='1.8' fill='%23e6b85c'/%3E%3C/svg%3E") !important;
+  background-repeat: repeat-y !important;
+  background-position: center !important;
+  border-radius: 6px !important;
+}
+
+*::-webkit-scrollbar-thumb:hover,
+.sidebar::-webkit-scrollbar-thumb:hover,
+.explorer-content::-webkit-scrollbar-thumb:hover {
+  background-color: rgba(196, 28, 44, 0.2) !important;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='22' viewBox='0 0 12 22'%3E%3Cpath d='M6 1.5 L10.5 11 L6 20.5 L1.5 11 Z' fill='none' stroke='%23ff6347' stroke-width='1.5'/%3E%3Ccircle cx='6' cy='11' r='2' fill='%23f5efe6'/%3E%3C/svg%3E") !important;
+}
+
+/* custom-bottom-signature */
+footer {
+  display: none !important;
+}
+
+.center::after {
+  content: "Создано Gemini Neon под чутким руководством @AlenVK";
+  display: block;
+  margin-top: 2.5rem;
+  padding-top: 0.9rem;
+  border-top: 1px solid rgba(196, 28, 44, 0.28);
+  font-family: "Cormorant Garamond", serif;
+  font-size: 1.05rem;
+  letter-spacing: 0.04em;
+  color: #b5aba0;
+  text-align: center;
+}
