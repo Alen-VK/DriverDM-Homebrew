@@ -1,4 +1,4 @@
-﻿:root,
+:root,
 :root[saved-theme="dark"],
 :root[saved-theme="light"] {
   --light: #181311 !important;
@@ -175,7 +175,7 @@ hr,
   .right.sidebar {
     background-image:
       linear-gradient(rgba(18, 14, 13, 0.88), rgba(18, 14, 13, 0.92)),
-      url("/static/twine.jpg") !important;
+      url("./static/twine.jpg") !important;
     background-repeat: repeat !important;
     background-size: 240px 240px !important;
   }
@@ -361,7 +361,7 @@ main .page-header, .center > .page-header {
   border: 1px solid rgba(196, 28, 44, 0.35);
   background:
     linear-gradient(180deg, rgba(18, 14, 13, 0.12) 0%, rgba(18, 14, 13, 0.78) 100%),
-    url("/static/map%20banner.png") center / cover no-repeat;
+    url("./static/map%20banner.png") center / cover no-repeat;
   color: #f2ece2;
   font-size: 0.9rem;
   font-weight: 600;
@@ -426,7 +426,7 @@ main .page-header, .center > .page-header {
   background-color: #0b0e14 !important;
   background-image:
     linear-gradient(rgba(11, 14, 20, 0.65), rgba(11, 14, 20, 0.75)),
-    url("/static/graph-bg.jpg") !important;
+    url("./static/graph-bg.jpg") !important;
   background-size: cover !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
@@ -476,7 +476,7 @@ main .page-header, .center > .page-header {
   background-color: #0b0e14 !important;
   background-image:
     linear-gradient(rgba(11, 14, 20, 0.65), rgba(11, 14, 20, 0.75)),
-    url("/static/graph-bg.jpg") !important;
+    url("./static/graph-bg.jpg") !important;
   background-size: cover !important;
   background-position: center !important;
   background-repeat: no-repeat !important;
