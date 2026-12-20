@@ -38,8 +38,7 @@ jobs:
 
       - name: Merge cover into public output
         run: |
-          mkdir -p ./Quartz/public/cover
-          cp -r ./cover/* ./Quartz/public/cover/
+          cp -r ./cover/* ./Quartz/public/
 
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3

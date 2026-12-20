@@ -7,7 +7,7 @@ configuration:
   analytics:
     provider: plausible
   locale: ru-RU
-  baseUrl: dnddavid.duckdns.org
+  baseUrl: "alen-vk.github.io/DriverDM-Homebrew"
   ignorePatterns:
     - private
     - templates
